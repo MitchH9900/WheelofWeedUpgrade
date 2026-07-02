@@ -1,532 +1,513 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wheel of Weed</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#103718" />
+  <title>Wheel of Weed — EXTREME</title>
   <style>
     :root {
-      --green: #4caf50;
-      --green-dark: #1f6a34;
-      --cream: #fffdf4;
-      --ink: #102617;
-      --panel: rgba(8, 45, 21, 0.72);
-      --line: rgba(255, 255, 255, 0.24);
-      --gold: #ffe06f;
+      --bg-1: #071a0d;
+      --bg-2: #134e22;
+      --green: #57c65d;
+      --green-2: #9dff9f;
+      --cream: #fffdf5;
+      --ink: #0d2b15;
+      --panel: rgba(4, 30, 13, .76);
+      --line: rgba(255,255,255,.18);
+      --gold: #ffe075;
+      --danger: #ff7468;
+      --muted: rgba(255,255,255,.72);
     }
 
     * { box-sizing: border-box; }
-
+    html { scroll-behavior: smooth; }
     body {
       min-height: 100vh;
       margin: 0;
-      color: #fff;
-      font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+      color: white;
+      font-family: "Trebuchet MS", "Comic Sans MS", system-ui, sans-serif;
       background:
-        radial-gradient(circle at 50% 0%, rgba(116, 214, 128, 0.38), transparent 34rem),
-        radial-gradient(circle at 85% 80%, rgba(94, 173, 100, 0.32), transparent 26rem),
-        linear-gradient(145deg, #0b2b15, #1b5e20 50%, #0f3c19);
+        radial-gradient(circle at 49% -10%, rgba(118, 238, 125, .28), transparent 30rem),
+        radial-gradient(circle at 95% 92%, rgba(255, 224, 117, .15), transparent 26rem),
+        linear-gradient(145deg, var(--bg-1), var(--bg-2) 50%, #0b3015);
     }
 
     button, input, textarea { font: inherit; }
     button { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid rgba(202,255,203,.72); outline-offset: 3px; }
 
     .app {
-      width: min(1100px, 100%);
+      width: min(1230px, 100%);
       min-height: 100vh;
       margin: 0 auto;
-      padding: 22px 18px 32px;
+      padding: 20px 16px 32px;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(230px, 300px);
-      gap: 22px;
+      grid-template-columns: minmax(0, 1fr) minmax(270px, 330px);
+      grid-template-areas:
+        "hero hero"
+        "game side"
+        "foot foot";
+      gap: 18px 22px;
       align-items: start;
     }
 
     .hero {
-      grid-column: 1 / -1;
+      grid-area: hero;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 4px 2px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 2px 2px 0;
     }
-
+    .title-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     h1 {
       margin: 0;
-      font-size: clamp(2rem, 6vw, 3.3rem);
-      letter-spacing: -0.06em;
-      text-shadow: 3px 3px 0 rgba(0,0,0,.25), 0 0 25px rgba(156,255,159,.24);
+      font-size: clamp(2.15rem, 6.2vw, 4rem);
+      line-height: .9;
+      letter-spacing: -.075em;
+      text-shadow: 4px 4px 0 rgba(0,0,0,.27), 0 0 27px rgba(157,255,159,.25);
     }
-
-    .subtitle {
-      margin: 4px 0 0;
-      opacity: .84;
-      font-size: .97rem;
+    .extreme-badge {
+      transform: rotate(-4deg);
+      padding: 7px 10px 6px;
+      border: 2px solid #102617;
+      border-radius: 8px;
+      color: #201403;
+      background: var(--gold);
+      box-shadow: 3px 3px 0 rgba(0,0,0,.28);
+      font-size: .82rem;
+      font-weight: 1000;
+      letter-spacing: .12em;
     }
-
+    .subtitle { width: 100%; margin: -3px 0 0; color: var(--muted); font-size: .93rem; }
     .top-actions { display: flex; gap: 9px; flex-wrap: wrap; }
 
-    .ghost-btn, .small-btn {
+    .utility-btn, .small-btn, .choice-btn {
       border: 1px solid var(--line);
       border-radius: 999px;
+      color: white;
       background: rgba(255,255,255,.09);
-      color: #fff;
       cursor: pointer;
-      transition: transform .16s ease, background .16s ease;
+      font-weight: 900;
+      transition: transform .15s ease, background .15s ease, filter .15s ease;
     }
+    .utility-btn { padding: 9px 13px; }
+    .small-btn { padding: 7px 10px; font-size: .81rem; }
+    .utility-btn:hover, .small-btn:hover, .choice-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.17); }
 
-    .ghost-btn { padding: 8px 13px; font-weight: 800; }
-    .small-btn { padding: 7px 11px; font-size: .86rem; font-weight: 800; }
-
-    .ghost-btn:hover, .small-btn:hover { background: rgba(255,255,255,.18); transform: translateY(-1px); }
-
-    .game-area {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-width: 0;
-    }
-
+    .game-area { grid-area: game; min-width: 0; display: flex; flex-direction: column; align-items: center; }
     .status-row {
-      width: min(620px, 100%);
+      width: min(720px, 100%);
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 8px;
       margin-bottom: 12px;
     }
-
     .pill {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 7px 11px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 7px 11px;
-      background: rgba(0,0,0,.16);
-      font-weight: 800;
-      font-size: .86rem;
+      background: rgba(0,0,0,.2);
+      color: white;
+      font-weight: 900;
+      font-size: .84rem;
       text-align: center;
-      white-space: nowrap;
     }
-
-    .pill.level { color: var(--gold); }
-    .pill.player { overflow: hidden; text-overflow: ellipsis; }
+    .pill.phase { color: var(--gold); }
 
     .wheel-shell {
       position: relative;
-      width: min(76vw, 560px);
+      width: min(76vw, 620px);
       aspect-ratio: 1;
-      filter: drop-shadow(0 21px 27px rgba(0,0,0,.34));
+      filter: drop-shadow(0 21px 26px rgba(0,0,0,.35));
     }
-
+    .wheel-glow {
+      position: absolute;
+      inset: -16px;
+      z-index: -1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(144,255,151,.26), transparent 65%);
+      filter: blur(9px);
+      opacity: .64;
+      animation: breathe 3.2s ease-in-out infinite;
+    }
+    @keyframes breathe { 50% { transform: scale(1.04); opacity: .93; } }
     .pointer {
       position: absolute;
+      z-index: 5;
       top: -7px;
       left: 50%;
-      transform: translateX(-50%);
-      z-index: 4;
       width: 0;
       height: 0;
-      border-left: 20px solid transparent;
-      border-right: 20px solid transparent;
-      border-top: 44px solid #111;
-      filter: drop-shadow(0 3px 0 rgba(255,255,255,.28));
+      transform: translateX(-50%);
+      border-left: 21px solid transparent;
+      border-right: 21px solid transparent;
+      border-top: 46px solid #0b140d;
+      filter: drop-shadow(0 3px 0 rgba(255,255,255,.27));
     }
-
     .wheel-wrap {
       width: 100%;
       height: 100%;
-      border: 6px solid #071307;
-      border-radius: 50%;
       overflow: hidden;
-      background: #fff;
-      transition: transform 5.2s cubic-bezier(.1,.72,.1,1);
+      border: 7px solid #071107;
+      border-radius: 50%;
+      background: var(--cream);
+      transition: transform 4.8s cubic-bezier(.12,.72,.1,1);
       will-change: transform;
     }
-
     .wheel-wrap.spinning { pointer-events: none; }
-
-    #wheel {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
+    #wheel { width: 100%; height: 100%; display: block; }
     .wheel-center {
       position: absolute;
+      z-index: 4;
       top: 50%;
       left: 50%;
-      z-index: 3;
-      width: 23%;
+      width: 25%;
       aspect-ratio: 1;
       transform: translate(-50%, -50%);
-      display: grid;
-      place-items: center;
-      border: 5px solid #102617;
+      border: 5px solid #0b2b14;
       border-radius: 50%;
-      background: radial-gradient(circle at 38% 27%, #75eb82, var(--green-dark));
       color: #fff;
-      font-weight: 1000;
-      font-size: clamp(.75rem, 2.5vw, 1.07rem);
-      letter-spacing: .02em;
-      text-shadow: 1px 1px #173c20;
-      box-shadow: 0 3px 0 rgba(255,255,255,.2), inset 0 1px 8px rgba(0,0,0,.3);
+      background: radial-gradient(circle at 35% 28%, #84f68e, #256e32 72%);
+      box-shadow: 0 4px 0 rgba(255,255,255,.23), inset 0 1px 10px rgba(0,0,0,.34);
       cursor: pointer;
-      transition: transform .16s ease, filter .16s ease;
+      font-weight: 1000;
+      font-size: clamp(.84rem, 2.7vw, 1.2rem);
+      letter-spacing: .04em;
+      text-shadow: 1px 1px #133d1e;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .wheel-center:hover { transform: translate(-50%, -50%) scale(1.06); filter: brightness(1.12); }
+    .wheel-center:disabled { cursor: wait; opacity: .76; }
+    .wheel-center::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(255,255,255,.23);
+      border-radius: inherit;
+      pointer-events: none;
     }
 
-    .wheel-center:hover { transform: translate(-50%, -50%) scale(1.05); filter: brightness(1.1); }
-    .wheel-center:disabled { cursor: wait; opacity: .75; }
+    .chaos-meter {
+      width: min(720px, 100%);
+      margin: 14px 0 0;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(0,0,0,.16);
+    }
+    .meter-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 1000; font-size: .78rem; letter-spacing: .08em; }
+    .meter-label span:last-child { color: var(--gold); }
+    .meter-track { height: 9px; overflow: hidden; margin-top: 8px; border-radius: 999px; background: rgba(255,255,255,.12); }
+    .meter-fill { width: 18%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--green), #edff6b, #ff796c); transition: width .35s ease; }
 
     .result-card {
-      width: min(620px, 100%);
-      min-height: 113px;
-      margin-top: 20px;
-      padding: 16px 18px;
-      border: 2px solid rgba(255,255,255,.26);
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(0,0,0,.26), rgba(31,106,52,.39));
+      width: min(720px, 100%);
+      min-height: 150px;
+      margin-top: 16px;
+      padding: 17px 18px;
+      border: 2px solid rgba(255,255,255,.25);
+      border-radius: 19px;
+      background: linear-gradient(135deg, rgba(0,0,0,.28), rgba(35,112,46,.43));
+      box-shadow: inset 0 1px rgba(255,255,255,.15);
       text-align: center;
-      box-shadow: inset 0 1px rgba(255,255,255,.14);
     }
-
-    .result-kicker {
-      min-height: 1.25em;
-      color: #c9ffd0;
-      font-weight: 900;
-      font-size: .8rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    #result-title {
-      min-height: 1.2em;
-      margin: 5px 0 0;
-      font-size: clamp(1.22rem, 4vw, 1.8rem);
-      line-height: 1.12;
-      font-weight: 1000;
-      text-shadow: 2px 2px 0 rgba(0,0,0,.28);
-    }
-
-    #result-detail {
-      min-height: 1.2em;
-      margin: 7px auto 0;
-      max-width: 43ch;
-      opacity: .9;
-      font-size: .93rem;
-    }
-
-    .result-actions {
+    .result-kicker { min-height: 1.2em; color: #caffcc; font-size: .79rem; font-weight: 1000; letter-spacing: .11em; }
+    .result-title { min-height: 1.2em; margin: 5px 0 0; font-size: clamp(1.35rem, 4vw, 2rem); font-weight: 1000; line-height: 1.06; text-shadow: 2px 2px 0 rgba(0,0,0,.27); }
+    .result-detail { min-height: 1.3em; max-width: 55ch; margin: 8px auto 0; color: rgba(255,255,255,.9); font-size: .93rem; }
+    .event-card {
       display: none;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 14px;
+      max-width: 560px;
+      margin: 12px auto 0;
+      padding: 10px 12px;
+      border: 1px dashed rgba(255,224,117,.83);
+      border-radius: 12px;
+      color: #fff7cc;
+      background: rgba(255,209,64,.1);
+      font-size: .87rem;
+      line-height: 1.32;
     }
-
+    .event-card.show { display: block; animation: pop .26s ease-out; }
+    @keyframes pop { from { transform: scale(.92); opacity: 0; } }
+    .event-card b { color: var(--gold); letter-spacing: .06em; }
+    .timer-line { display: none; margin-top: 10px; font-size: .88rem; font-weight: 1000; color: #ffdf74; }
+    .timer-line.show { display: block; }
+    .result-actions { display: none; justify-content: center; gap: 9px; flex-wrap: wrap; margin-top: 15px; }
     .result-actions.show { display: flex; }
-
-    .done-btn, .pass-btn {
-      min-width: 125px;
-      padding: 10px 15px;
-      border: 0;
-      border-radius: 10px;
-      color: #fff;
-      cursor: pointer;
-      font-weight: 1000;
-      box-shadow: 0 3px 0 rgba(0,0,0,.25);
-      transition: transform .16s ease, filter .16s ease;
-    }
-
-    .done-btn { background: #36a64a; }
-    .pass-btn { background: #5f6b62; }
-    .done-btn:hover, .pass-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
-
-    .spin-hint { margin: 13px 0 0; color: rgba(255,255,255,.75); font-size: .82rem; text-align: center; }
+    .choice-btn { min-width: 125px; padding: 10px 14px; border-radius: 11px; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+    .choice-btn.success { border-color: transparent; color: #11301a; background: #e4ffd5; }
+    .choice-btn.skip { background: rgba(255,255,255,.13); }
+    .choice-btn.power { color: #211600; border-color: transparent; background: var(--gold); }
+    .choice-btn:disabled { cursor: not-allowed; opacity: .48; transform: none; }
+    .help { margin: 11px 0 0; color: rgba(255,255,255,.62); font-size: .78rem; text-align: center; }
 
     .side-panel {
-      padding: 16px;
+      grid-area: side;
+      padding: 15px;
       border: 1px solid var(--line);
       border-radius: 19px;
       background: var(--panel);
-      box-shadow: 0 12px 30px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.12);
-      backdrop-filter: blur(8px);
+      box-shadow: 0 14px 34px rgba(0,0,0,.21), inset 0 1px rgba(255,255,255,.1);
+      backdrop-filter: blur(9px);
     }
-
-    .side-panel h2 {
-      margin: 0;
-      font-size: 1.1rem;
-      letter-spacing: -.025em;
-    }
-
-    .side-panel p { margin: 6px 0 12px; color: rgba(255,255,255,.79); font-size: .86rem; }
-
-    .add-player {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 8px;
-    }
-
+    .side-panel h2 { margin: 0; font-size: 1.13rem; letter-spacing: -.03em; }
+    .side-panel p { margin: 5px 0 11px; color: var(--muted); font-size: .83rem; line-height: 1.35; }
+    .add-player { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
     input, textarea {
       width: 100%;
       border: 1px solid rgba(255,255,255,.22);
       border-radius: 10px;
+      color: white;
       background: rgba(255,255,255,.1);
-      color: #fff;
       outline: none;
     }
-
     input { padding: 9px 10px; }
-    input::placeholder, textarea::placeholder { color: rgba(255,255,255,.55); }
-    input:focus, textarea:focus { border-color: rgba(178,255,184,.85); box-shadow: 0 0 0 3px rgba(123,255,137,.15); }
-
-    .add-btn {
-      border: 0;
-      border-radius: 10px;
-      padding: 9px 12px;
-      background: #f7ffde;
-      color: #123319;
-      font-weight: 1000;
-      cursor: pointer;
-    }
-
-    .players { display: grid; gap: 7px; margin: 11px 0 14px; }
-
+    textarea { min-height: 260px; padding: 12px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .85rem; line-height: 1.45; }
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,.5); }
+    .add-btn { border: 0; border-radius: 10px; padding: 9px 12px; color: #123319; background: #edffde; cursor: pointer; font-weight: 1000; }
+    .players { display: grid; gap: 7px; margin: 11px 0 0; }
     .player-row {
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: center;
       gap: 8px;
       padding: 8px 8px 8px 10px;
-      border-radius: 10px;
-      background: rgba(255,255,255,.08);
-      font-size: .91rem;
-    }
-
-    .player-row.active { background: rgba(127,255,139,.24); outline: 1px solid rgba(179,255,187,.42); }
-    .score { font-weight: 1000; color: var(--gold); }
-
-    .remove-player {
-      width: 25px;
-      height: 25px;
-      border: 0;
-      border-radius: 50%;
-      background: rgba(255,255,255,.13);
-      color: #fff;
-      cursor: pointer;
-      font-weight: 1000;
-      line-height: 1;
-    }
-
-    .section-divider { height: 1px; margin: 15px 0; background: var(--line); }
-
-    .mode-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px;
       border-radius: 11px;
-      background: rgba(0,0,0,.17);
+      background: rgba(255,255,255,.07);
+      font-size: .88rem;
     }
+    .player-row.active { outline: 1px solid rgba(181,255,189,.53); background: rgba(116,248,128,.2); }
+    .player-row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .player-row .score { color: var(--gold); font-weight: 1000; }
+    .items { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+    .item { padding: 2px 6px; border-radius: 999px; color: #ddffe0; background: rgba(255,255,255,.12); font-size: .69rem; font-weight: 900; }
+    .remove-player { width: 25px; height: 25px; border: 0; border-radius: 50%; color: white; background: rgba(255,255,255,.12); cursor: pointer; font-weight: 1000; }
+    .divider { height: 1px; margin: 15px 0; background: var(--line); }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 12px; background: rgba(0,0,0,.16); }
+    .switch-row strong { display: block; font-size: .89rem; }
+    .switch-row small { display: block; margin-top: 2px; color: rgba(255,255,255,.62); font-size: .72rem; }
+    .switch { position: relative; flex: 0 0 auto; width: 48px; height: 27px; border: 0; border-radius: 999px; cursor: pointer; background: #536158; transition: background .2s ease; }
+    .switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 19px; height: 19px; border-radius: 50%; background: white; transition: transform .2s ease; }
+    .switch.on { background: #44ba52; }
+    .switch.on::after { transform: translateX(21px); }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .phase-list { display: grid; gap: 7px; margin-top: 9px; }
+    .phase-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 7px; opacity: .45; font-size: .78rem; }
+    .phase-row.active { opacity: 1; }
+    .phase-dot { width: 9px; height: 9px; border-radius: 50%; background: #9ca89e; }
+    .phase-row.active .phase-dot { background: var(--gold); box-shadow: 0 0 9px rgba(255,224,117,.7); }
+    .feed { display: grid; gap: 7px; margin-top: 9px; }
+    .feed-entry { padding: 8px 9px; border-left: 3px solid rgba(157,255,159,.67); border-radius: 0 9px 9px 0; background: rgba(255,255,255,.06); color: rgba(255,255,255,.82); font-size: .76rem; line-height: 1.3; }
+    .feed-entry b { color: #faffd8; }
+    .empty-feed { color: rgba(255,255,255,.5); font-size: .78rem; }
 
-    .mode-toggle strong { font-size: .92rem; }
-    .mode-toggle small { display: block; margin-top: 2px; color: rgba(255,255,255,.68); font-size: .75rem; }
-
-    .switch {
-      position: relative;
-      flex: 0 0 auto;
-      width: 46px;
-      height: 26px;
-      border: 0;
-      border-radius: 999px;
-      background: #526057;
-      cursor: pointer;
-      transition: background .2s ease;
-    }
-    .switch::after {
-      content: '';
-      position: absolute;
-      top: 4px;
-      left: 4px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #fff;
-      transition: transform .2s ease;
-    }
-    .switch.on { background: #37af4c; }
-    .switch.on::after { transform: translateX(20px); }
-
-    .rounds { display: grid; gap: 7px; margin-top: 10px; }
-    .round {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 8px;
-      align-items: center;
-      font-size: .83rem;
-      opacity: .55;
-    }
-    .round.active { opacity: 1; }
-    .round-dot { width: 9px; height: 9px; border-radius: 50%; background: #a0b8a6; }
-    .round.active .round-dot { background: var(--gold); box-shadow: 0 0 9px rgba(255,224,111,.7); }
-    .round b { font-size: .78rem; }
+    .footer-note { grid-area: foot; margin: 0; color: rgba(255,255,255,.55); font-size: .74rem; text-align: center; }
 
     dialog {
-      width: min(600px, calc(100% - 28px));
-      max-height: min(760px, calc(100vh - 28px));
+      width: min(660px, calc(100% - 26px));
+      max-height: calc(100vh - 26px);
       overflow: auto;
-      border: 1px solid rgba(255,255,255,.3);
-      border-radius: 19px;
       padding: 0;
-      color: #fff;
-      background: #174322;
-      box-shadow: 0 24px 80px rgba(0,0,0,.64);
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 19px;
+      color: white;
+      background: #174523;
+      box-shadow: 0 28px 82px rgba(0,0,0,.67);
     }
-    dialog::backdrop { background: rgba(0,0,0,.62); backdrop-filter: blur(3px); }
-
-    .modal-inner { padding: 20px; }
-    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .modal-head h2 { margin: 0; font-size: 1.45rem; }
-    .modal-head p { margin: 5px 0 14px; color: rgba(255,255,255,.8); font-size: .9rem; }
-    .close-btn { border: 0; border-radius: 50%; width: 32px; height: 32px; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; font-size: 1.15rem; }
-
-    textarea { min-height: 260px; padding: 12px; resize: vertical; line-height: 1.45; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .86rem; }
-    .modal-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 13px; flex-wrap: wrap; }
-    .save-btn, .danger-btn { padding: 9px 13px; border: 0; border-radius: 10px; font-weight: 1000; cursor: pointer; }
-    .save-btn { background: #eaffc8; color: #163d1e; }
-    .danger-btn { background: rgba(255,255,255,.12); color: #fff; }
+    dialog::backdrop { background: rgba(0,0,0,.67); backdrop-filter: blur(4px); }
+    .modal-inner { padding: 19px; }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .modal-head h2 { margin: 0; font-size: 1.44rem; }
+    .modal-head p { margin: 5px 0 14px; color: var(--muted); font-size: .88rem; line-height: 1.35; }
+    .close-btn { width: 32px; height: 32px; border: 0; border-radius: 50%; color: white; background: rgba(255,255,255,.12); cursor: pointer; font-size: 1.15rem; }
+    .modal-actions { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 13px; }
+    .save-btn, .danger-btn { padding: 9px 13px; border: 0; border-radius: 10px; cursor: pointer; font-weight: 1000; }
+    .save-btn { color: #12341a; background: #efffdd; }
+    .danger-btn { color: white; background: rgba(255,255,255,.12); }
 
     .toast {
       position: fixed;
+      z-index: 20;
       bottom: 20px;
       left: 50%;
-      z-index: 8;
       max-width: calc(100% - 30px);
       padding: 10px 14px;
-      border: 1px solid rgba(255,255,255,.27);
+      border: 1px solid rgba(255,255,255,.28);
       border-radius: 999px;
-      background: #102d17;
-      color: #fff;
-      box-shadow: 0 12px 30px rgba(0,0,0,.3);
+      color: white;
+      background: #103218;
+      box-shadow: 0 12px 28px rgba(0,0,0,.35);
+      font-weight: 900;
+      text-align: center;
       transform: translate(-50%, 90px);
       opacity: 0;
-      transition: transform .22s ease, opacity .22s ease;
-      font-weight: 800;
-      text-align: center;
       pointer-events: none;
+      transition: transform .22s ease, opacity .22s ease;
     }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .burst { animation: burst .65s ease both; }
+    @keyframes burst { 0% { filter: brightness(1); } 18% { filter: brightness(1.55) saturate(1.3); } 100% { filter: brightness(1); } }
 
-    .footer-note {
-      grid-column: 1 / -1;
-      margin: 2px 0 0;
-      text-align: center;
-      color: rgba(255,255,255,.56);
-      font-size: .76rem;
+    @media (max-width: 820px) {
+      .app { grid-template-columns: 1fr; grid-template-areas: "hero" "game" "side" "foot"; gap: 16px; padding: 16px 13px 28px; }
+      .side-panel { width: min(720px, 100%); justify-self: center; }
+      .wheel-shell { width: min(89vw, 580px); }
     }
-
-    @media (max-width: 780px) {
-      .app { grid-template-columns: 1fr; padding: 16px 13px 28px; gap: 16px; }
-      .hero { align-items: flex-start; }
-      .side-panel { order: 3; width: min(620px, 100%); justify-self: center; }
-      .wheel-shell { width: min(88vw, 520px); }
-    }
-
-    @media (max-width: 430px) {
+    @media (max-width: 460px) {
       .status-row { grid-template-columns: 1fr 1fr; }
-      .status-row .pill.level { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
-      .wheel-shell { width: min(92vw, 410px); }
-      .pointer { border-left-width: 15px; border-right-width: 15px; border-top-width: 34px; }
+      .pill.phase { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+      .wheel-shell { width: min(94vw, 440px); }
+      .pointer { border-left-width: 16px; border-right-width: 16px; border-top-width: 36px; }
       .top-actions { width: 100%; }
-      .ghost-btn { flex: 1 1 auto; }
+      .utility-btn { flex: 1 1 auto; font-size: .86rem; }
+      .choice-btn { min-width: 112px; }
     }
   </style>
 </head>
 <body>
-  <main class="app">
+  <main class="app" id="app">
     <header class="hero">
-      <div>
+      <div class="title-wrap">
         <h1>Wheel of Weed</h1>
-        <p class="subtitle">Meer spel. Zelfde simpele spin.</p>
+        <span class="extreme-badge">EXTREME</span>
+        <p class="subtitle">Zelfde basisrad. Meer chaos, rondes en bragging rights.</p>
       </div>
       <div class="top-actions">
-        <button class="ghost-btn" id="edit-wheel" type="button">⚙ Bewerk wiel</button>
-        <button class="ghost-btn" id="reset-game" type="button">↻ Nieuwe game</button>
+        <button class="utility-btn" id="edit-wheel" type="button">⚙ Bewerk rad</button>
+        <button class="utility-btn" id="fullscreen" type="button">⛶ Fullscreen</button>
+        <button class="utility-btn" id="new-game" type="button">↻ Nieuwe game</button>
       </div>
     </header>
 
-    <section class="game-area" aria-label="Spel">
+    <section class="game-area" aria-label="Extreme spelbord">
       <div class="status-row">
-        <div class="pill player" id="player-status">Aan beurt: Speler 1</div>
-        <div class="pill level" id="level-status">Level 1</div>
+        <div class="pill" id="player-status">Aan beurt: Speler 1</div>
+        <div class="pill phase" id="phase-status">Fase 1 · WARM-UP</div>
         <div class="pill" id="turn-status">Beurt 1</div>
       </div>
 
       <div class="wheel-shell">
+        <div class="wheel-glow" aria-hidden="true"></div>
         <div class="pointer" aria-hidden="true"></div>
         <div class="wheel-wrap" id="wheel-wrap">
           <svg id="wheel" viewBox="0 0 500 500" role="img" aria-label="Draaiwiel met opdrachten"></svg>
         </div>
-        <button class="wheel-center" id="spin-btn" type="button" aria-label="Draai het wiel">SPIN!</button>
+        <button class="wheel-center" id="spin" type="button" aria-label="Draai het wiel">SPIN!</button>
       </div>
 
-      <div class="result-card" aria-live="polite">
+      <div class="chaos-meter" aria-label="Chaosniveau">
+        <div class="meter-label"><span>CHAOS METER</span><span id="meter-label">LOW</span></div>
+        <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
+      </div>
+
+      <div class="result-card" id="result-card" aria-live="polite">
         <div class="result-kicker" id="result-kicker">KLAAR VOOR DE EERSTE SPIN?</div>
-        <div id="result-title">Draai het wiel om te beginnen!</div>
-        <p id="result-detail">De speler die aan de beurt is kiest zelf of die meedoet. Geen druk, wel punten.</p>
+        <div class="result-title" id="result-title">Draai het rad om te beginnen.</div>
+        <p class="result-detail" id="result-detail">Kies zelf of je meedoet. Overslaan is altijd oké — punten zijn alleen voor de fun.</p>
+        <div class="event-card" id="event-card"></div>
+        <div class="timer-line" id="timer-line">Timer: <span id="timer-value">00:30</span></div>
         <div class="result-actions" id="result-actions">
-          <button class="done-btn" id="done-btn" type="button">Gelukt · +1</button>
-          <button class="pass-btn" id="pass-btn" type="button">Pas deze keer</button>
+          <button class="choice-btn success" id="complete" type="button">Gelukt · +1</button>
+          <button class="choice-btn power" id="reroll" type="button">↻ Reroll</button>
+          <button class="choice-btn power" id="shield" type="button">🛡 Shield</button>
+          <button class="choice-btn skip" id="skip" type="button">Pas deze keer</button>
         </div>
       </div>
-      <p class="spin-hint">Tip: klik op het midden van het wiel of gebruik de knop.</p>
+      <p class="help">Spelopzet: spin → chaos-event (soms) → punten of pass. Alles wordt in deze browser opgeslagen.</p>
     </section>
 
-    <aside class="side-panel" aria-label="Spelers en spelstand">
-      <h2>Spelers</h2>
-      <p>Voeg namen toe. Iedereen krijgt om de beurt één spin.</p>
-      <form class="add-player" id="player-form">
-        <input id="player-input" maxlength="18" autocomplete="off" placeholder="Naam toevoegen" aria-label="Naam van speler" />
-        <button class="add-btn" type="submit">+ Toevoegen</button>
-      </form>
-      <div class="players" id="players"></div>
+    <aside class="side-panel" aria-label="Spelers en extreme opties">
+      <section>
+        <h2>Spelers</h2>
+        <p>Iedereen draait om de beurt. Score, streak en power-ups staan hier.</p>
+        <form class="add-player" id="player-form">
+          <input id="player-input" maxlength="18" autocomplete="off" placeholder="Naam toevoegen" aria-label="Naam van speler" />
+          <button class="add-btn" type="submit">+ Toevoegen</button>
+        </form>
+        <div class="players" id="players"></div>
+      </section>
 
-      <div class="section-divider"></div>
+      <div class="divider"></div>
 
-      <div class="mode-toggle">
-        <div>
-          <strong>Chaos-modus</strong>
-          <small>Extra regel bij sommige spins.</small>
+      <section>
+        <div class="switch-row">
+          <div>
+            <strong>Extreme-modus</strong>
+            <small>Meer events, rewards en final bosses.</small>
+          </div>
+          <button class="switch on" id="extreme-toggle" type="button" aria-pressed="true" aria-label="Extreme-modus aan of uit"></button>
         </div>
-        <button class="switch" id="chaos-toggle" type="button" aria-pressed="false" aria-label="Chaos-modus aan of uit"></button>
-      </div>
+        <div class="switch-row" style="margin-top:8px">
+          <div>
+            <strong>Chaos-pulse</strong>
+            <small>Extra kans op modifier-kaarten.</small>
+          </div>
+          <button class="switch" id="chaos-toggle" type="button" aria-pressed="false" aria-label="Chaos-pulse aan of uit"></button>
+        </div>
+      </section>
 
-      <div class="section-divider"></div>
+      <div class="divider"></div>
 
-      <h2>Rondes</h2>
-      <div class="rounds">
-        <div class="round active" data-level="1"><span class="round-dot"></span><span><b>Level 1</b> · rustig starten</span><span>1 pt</span></div>
-        <div class="round" data-level="2"><span class="round-dot"></span><span><b>Level 2</b> · elke 3e beurt chaos</span><span>2 pt</span></div>
-        <div class="round" data-level="3"><span class="round-dot"></span><span><b>Level 3</b> · chaos bij elke beurt</span><span>3 pt</span></div>
-      </div>
+      <section>
+        <div class="section-head"><h2>Fases</h2><button class="small-btn" id="rules" type="button">Hoe werkt dit?</button></div>
+        <div class="phase-list" id="phase-list">
+          <div class="phase-row active" data-phase="1"><span class="phase-dot"></span><span><b>Warm-up</b> · basis</span><span>1 pt</span></div>
+          <div class="phase-row" data-phase="2"><span class="phase-dot"></span><span><b>Heat</b> · events</span><span>2 pt</span></div>
+          <div class="phase-row" data-phase="3"><span class="phase-dot"></span><span><b>Overdrive</b> · combos</span><span>3 pt</span></div>
+          <div class="phase-row" data-phase="4"><span class="phase-dot"></span><span><b>Final boss</b> · chaos</span><span>4 pt</span></div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <section>
+        <div class="section-head"><h2>Laatste acties</h2><button class="small-btn" id="clear-history" type="button">Wis</button></div>
+        <div class="feed" id="feed"><div class="empty-feed">Nog geen spins.</div></div>
+      </section>
     </aside>
 
-    <p class="footer-note">Speel relaxed: overslaan mag altijd. Dit is een party-game, geen wedstrijd in grenzen verleggen.</p>
+    <p class="footer-note">Speel ontspannen, neem pauzes wanneer nodig en laat niemand zich opgejaagd voelen. Nooit rijden onder invloed.</p>
   </main>
 
-  <dialog id="wheel-dialog">
+  <dialog id="editor-dialog">
     <div class="modal-inner">
       <div class="modal-head">
         <div>
-          <h2>Jullie eigen wiel</h2>
-          <p>Één regel per vak: <code>AFKORTING | Volledige opdracht</code>. Minimaal 6, maximaal 16 vakken.</p>
+          <h2>Jullie eigen rad</h2>
+          <p>Eén regel per vak: <code>AFKORTING | Naam | Uitleg</code>. Houd 6–16 vakken aan zodat het rad leesbaar blijft.</p>
         </div>
-        <button class="close-btn" id="close-dialog" type="button" aria-label="Sluiten">×</button>
+        <button class="close-btn" id="close-editor" type="button" aria-label="Sluiten">×</button>
       </div>
-      <textarea id="wheel-editor" spellcheck="false" aria-label="Wiel opdrachten"></textarea>
+      <textarea id="editor" spellcheck="false" aria-label="Rad-opdrachten"></textarea>
       <div class="modal-actions">
-        <button class="danger-btn" id="restore-wheel" type="button">Herstel origineel</button>
-        <button class="save-btn" id="save-wheel" type="button">Opslaan en gebruiken</button>
+        <button class="danger-btn" id="restore-wheel" type="button">Herstel basisrad</button>
+        <button class="save-btn" id="save-wheel" type="button">Opslaan</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="rules-dialog">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <h2>Extreme in 30 seconden</h2>
+          <p>Het blijft één rad. De extra laag maakt alleen de game spannender.</p>
+        </div>
+        <button class="close-btn" id="close-rules" type="button" aria-label="Sluiten">×</button>
+      </div>
+      <div style="display:grid; gap:10px; color:rgba(255,255,255,.9); line-height:1.45; font-size:.92rem">
+        <div><b style="color:#ffe075">1. Draai.</b> De actieve speler krijgt het vak onder de pijl.</div>
+        <div><b style="color:#ffe075">2. Chaos.</b> In Extreme-modus kunnen event-kaarten een duo, timer, reward of groepsregel toevoegen.</div>
+        <div><b style="color:#ffe075">3. Score.</b> Gelukt geeft fasepunten. Drie successen op rij geven een reroll. Sommige events geven shields.</div>
+        <div><b style="color:#ffe075">4. Opt-out.</b> “Pas deze keer” gaat altijd zonder straf. Een shield verwijdert een event maar houdt het basisvak intact.</div>
+        <div><b style="color:#ffe075">5. Final boss.</b> Vanaf beurt 13 draait elke spin op maximaal chaosniveau. De score is alleen voor de sfeer.</div>
       </div>
     </div>
   </dialog>
@@ -535,155 +516,171 @@
 
   <script>
     (() => {
-      const DEFAULT_OPTIONS = [
-        { short: '2BH', title: '2 Big Hits', detail: 'Twee grote hits.' },
-        { short: '2G', title: '2 Ghost', detail: 'Twee ghost-pogingen.' },
-        { short: '4G', title: '4 Ghost', detail: 'Vier ghost-pogingen.' },
-        { short: 'D', title: 'Dare', detail: 'De groep kiest een onschuldige dare.' },
-        { short: 'FG', title: 'French Ghost', detail: 'Een French Ghost-poging.' },
-        { short: 'GA', title: 'Ghost Attempt', detail: 'Eén ghost-poging.' },
-        { short: 'I15', title: 'Inhale 15', detail: 'Een inhale-challenge van 15 seconden.' },
-        { short: 'THH', title: 'Take a Hit & Hold', detail: 'Neem een hit en houd hem vast.' },
-        { short: 'D6G', title: 'Divide 6 Ghosts', detail: 'Verdeel zes ghost-pogingen.' },
-        { short: 'TH', title: 'Triple Hit', detail: 'Een triple-hit challenge.' }
+      'use strict';
+
+      const STORAGE_KEY = 'wheel-of-weed-extreme-v1';
+      const BASE_OPTIONS = [
+        { short: '2BH', title: '2 Big Hits', detail: 'Gebruik jullie eigen basisregel voor dit vak.' },
+        { short: '2G', title: '2 Ghost', detail: 'Gebruik jullie eigen basisregel voor dit vak.' },
+        { short: '4G', title: '4 Ghost', detail: 'Gebruik jullie eigen basisregel voor dit vak.' },
+        { short: 'D', title: 'Dare', detail: 'De groep kiest een onschuldige, vrijwillige dare.' },
+        { short: 'FG', title: 'French Ghost', detail: 'Gebruik jullie eigen basisregel voor dit vak.' },
+        { short: 'GA', title: 'Ghost Attempt', detail: 'Gebruik jullie eigen basisregel voor dit vak.' },
+        { short: 'I15', title: 'Inhale 15', detail: 'Gebruik jullie eigen basisregel voor dit vak.' },
+        { short: 'THH', title: 'Take a Hit & Hold', detail: 'Gebruik jullie eigen basisregel voor dit vak.' },
+        { short: 'D6G', title: 'Divide 6 Ghosts', detail: 'Gebruik jullie eigen basisregel voor dit vak.' },
+        { short: 'TH', title: 'Triple Hit', detail: 'Gebruik jullie eigen basisregel voor dit vak.' }
       ];
 
-      const CHAOS_CARDS = [
-        { title: 'TEAM UP', detail: 'Kies één speler die deze beurt met jou deelt.', points: 1 },
-        { title: 'DOUBLE OR NOTHING', detail: 'Lukt de opdracht? Dubbele punten. Pas? Nul punten.', multiplier: 2 },
-        { title: 'PICK A REFEREE', detail: 'Eén speler beslist of hij gelukt is. Wees eerlijk.', points: 1 },
-        { title: 'REVERSE', detail: 'De vorige speler mag deze beurt doen. Jij houdt de punten.', points: 0 },
-        { title: 'SHIELD', detail: 'Bewaar deze kaart: één volgende beurt mag je overslaan zonder commentaar.', points: 0 },
-        { title: 'GROUP VOTE', detail: 'De groep kiest: zelf doen of iemand uitdagen.', points: 1 },
-        { title: 'REROLL', detail: 'Je mag één keer opnieuw draaien. De tweede uitslag telt.', points: 0 }
+      const EVENTS = [
+        { key: 'team', title: 'TEAM UP', detail: 'Kies één vriend die vrijwillig met je mee doet. Jullie delen de winst.', bonus: 1 },
+        { key: 'double', title: 'DOUBLE OR NOTHING', detail: 'Bij gelukt krijg je dubbele fasepunten. Bij passen gebeurt er niets.', multiplier: 2 },
+        { key: 'timer', title: 'TIME ATTACK', detail: 'Start een 30 seconden timer. Houd het luchtig: geen druk, geen haast.', bonus: 1, timer: 30 },
+        { key: 'shield', title: 'SHIELD DROP', detail: 'Je verdient een shield voor een later event.', grantShield: 1 },
+        { key: 'reroll', title: 'LUCKY LEAF', detail: 'Je verdient een reroll-token voor een latere spin.', grantReroll: 1 },
+        { key: 'reverse', title: 'REVERSE', detail: 'Na deze beurt draait de speler vóór jou in plaats van erna.', reverse: true },
+        { key: 'wild', title: 'WILD CARD', detail: 'De groep kiest samen een veilige, grappige twist voor dit vak.', bonus: 2 },
+        { key: 'duel', title: 'SHOWDOWN', detail: 'Kies een vrijwillige tegenstander. Jullie doen dezelfde challenge; beide kunnen punten krijgen.', bonus: 1 },
+        { key: 'break', title: 'BREAK CARD', detail: 'Iedereen: water, snack of even chillen. Dit vak is meteen gelukt.', breakCard: true, bonus: 1 },
+        { key: 'mirror', title: 'MIRROR MODE', detail: 'Een vriend kiest een simpele spiegelregel voor deze beurt.', bonus: 1 },
+        { key: 'boss', title: 'BOSS EVENT', detail: 'Final-boss twist: duo + timer + groepsjury. Iedereen mag altijd passen.', bonus: 3, timer: 30, boss: true }
       ];
 
-      const STORAGE_KEY = 'wheel-of-weed-v2';
       const $ = (selector) => document.querySelector(selector);
       const els = {
+        app: $('#app'),
         wheel: $('#wheel'),
         wheelWrap: $('#wheel-wrap'),
-        spinBtn: $('#spin-btn'),
+        spin: $('#spin'),
+        playerStatus: $('#player-status'),
+        phaseStatus: $('#phase-status'),
+        turnStatus: $('#turn-status'),
+        meterFill: $('#meter-fill'),
+        meterLabel: $('#meter-label'),
+        resultCard: $('#result-card'),
         resultKicker: $('#result-kicker'),
         resultTitle: $('#result-title'),
         resultDetail: $('#result-detail'),
+        eventCard: $('#event-card'),
+        timerLine: $('#timer-line'),
+        timerValue: $('#timer-value'),
         resultActions: $('#result-actions'),
-        doneBtn: $('#done-btn'),
-        passBtn: $('#pass-btn'),
-        playerStatus: $('#player-status'),
-        levelStatus: $('#level-status'),
-        turnStatus: $('#turn-status'),
+        complete: $('#complete'),
+        reroll: $('#reroll'),
+        shield: $('#shield'),
+        skip: $('#skip'),
         players: $('#players'),
         playerForm: $('#player-form'),
         playerInput: $('#player-input'),
+        extremeToggle: $('#extreme-toggle'),
         chaosToggle: $('#chaos-toggle'),
-        resetGame: $('#reset-game'),
+        feed: $('#feed'),
+        clearHistory: $('#clear-history'),
+        newGame: $('#new-game'),
+        fullscreen: $('#fullscreen'),
         editWheel: $('#edit-wheel'),
-        dialog: $('#wheel-dialog'),
-        closeDialog: $('#close-dialog'),
-        editor: $('#wheel-editor'),
+        editorDialog: $('#editor-dialog'),
+        closeEditor: $('#close-editor'),
+        editor: $('#editor'),
         saveWheel: $('#save-wheel'),
         restoreWheel: $('#restore-wheel'),
+        rules: $('#rules'),
+        rulesDialog: $('#rules-dialog'),
+        closeRules: $('#close-rules'),
         toast: $('#toast')
       };
 
       let state = loadState();
       let currentRotation = 0;
-      let isSpinning = false;
+      let spinning = false;
       let pendingTurn = null;
       let toastTimer = null;
+      let timerId = null;
 
-      function cloneDefaults() {
-        return DEFAULT_OPTIONS.map((option) => ({ ...option }));
-      }
-
+      function copyBaseOptions() { return BASE_OPTIONS.map((item) => ({ ...item })); }
       function freshState() {
         return {
-          options: cloneDefaults(),
-          players: [{ name: 'Speler 1', score: 0 }],
+          options: copyBaseOptions(),
+          players: [{ id: makeId(), name: 'Speler 1', score: 0, streak: 0, shields: 0, rerolls: 0 }],
           currentPlayer: 0,
-          completedTurns: 0,
-          chaos: false
+          turns: 0,
+          direction: 1,
+          extreme: true,
+          chaosPulse: false,
+          history: []
         };
       }
+      function makeId() { return Math.random().toString(36).slice(2, 10); }
+      function safeNumber(value, fallback = 0) { const n = Number(value); return Number.isFinite(n) && n >= 0 ? n : fallback; }
 
       function loadState() {
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
           if (!saved || !Array.isArray(saved.options) || !Array.isArray(saved.players)) return freshState();
-          const cleanedOptions = saved.options
-            .filter((option) => option && option.short && option.title)
-            .slice(0, 16);
+          const options = saved.options
+            .filter((item) => item && item.short && item.title)
+            .slice(0, 16)
+            .map((item) => ({ short: String(item.short).slice(0, 9), title: String(item.title).slice(0, 50), detail: String(item.detail || item.title).slice(0, 150) }));
+          const players = saved.players.slice(0, 12).map((player) => ({
+            id: String(player.id || makeId()),
+            name: String(player.name || 'Speler').slice(0, 18),
+            score: safeNumber(player.score),
+            streak: safeNumber(player.streak),
+            shields: safeNumber(player.shields),
+            rerolls: safeNumber(player.rerolls)
+          }));
           return {
-            options: cleanedOptions.length >= 6 ? cleanedOptions : cloneDefaults(),
-            players: saved.players.length ? saved.players.map((player) => ({
-              name: String(player.name || 'Speler').slice(0, 18),
-              score: Number(player.score) || 0
-            })) : [{ name: 'Speler 1', score: 0 }],
-            currentPlayer: Math.max(0, Math.min(Number(saved.currentPlayer) || 0, Math.max(0, saved.players.length - 1))),
-            completedTurns: Math.max(0, Number(saved.completedTurns) || 0),
-            chaos: Boolean(saved.chaos)
+            options: options.length >= 6 ? options : copyBaseOptions(),
+            players: players.length ? players : freshState().players,
+            currentPlayer: Math.max(0, Math.min(safeNumber(saved.currentPlayer), Math.max(0, players.length - 1))),
+            turns: safeNumber(saved.turns),
+            direction: saved.direction === -1 ? -1 : 1,
+            extreme: saved.extreme !== false,
+            chaosPulse: Boolean(saved.chaosPulse),
+            history: Array.isArray(saved.history) ? saved.history.slice(0, 7).map((entry) => String(entry).slice(0, 160)) : []
           };
-        } catch {
-          return freshState();
-        }
+        } catch { return freshState(); }
+      }
+      function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      function getPlayer() { return state.players[state.currentPlayer] || state.players[0]; }
+      function getPhase() {
+        if (state.turns >= 12) return { number: 4, name: 'FINAL BOSS', points: 4, meter: 100 };
+        if (state.turns >= 8) return { number: 3, name: 'OVERDRIVE', points: 3, meter: 76 };
+        if (state.turns >= 4) return { number: 2, name: 'HEAT', points: 2, meter: 48 };
+        return { number: 1, name: 'WARM-UP', points: 1, meter: 22 };
       }
 
-      function saveState() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      function escapeHTML(value) {
+        return String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;' }[char]));
       }
-
-      function getLevel() {
-        if (state.completedTurns >= 10) return 3;
-        if (state.completedTurns >= 5) return 2;
-        return 1;
+      function escapeSVG(value) { return escapeHTML(value); }
+      function polar(cx, cy, r, angle) {
+        const radians = (angle - 90) * Math.PI / 180;
+        return { x: cx + r * Math.cos(radians), y: cy + r * Math.sin(radians) };
       }
-
-      function getCurrentPlayer() {
-        return state.players[state.currentPlayer] || state.players[0];
-      }
-
-      function polarToCartesian(cx, cy, r, angleDeg) {
-        const angle = (angleDeg - 90) * Math.PI / 180;
-        return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
-      }
-
-      function wedgePath(cx, cy, r, startAngle, endAngle) {
-        const start = polarToCartesian(cx, cy, r, endAngle);
-        const end = polarToCartesian(cx, cy, r, startAngle);
-        const largeArc = endAngle - startAngle <= 180 ? 0 : 1;
-        return `M ${cx} ${cy} L ${start.x} ${start.y} A ${r} ${r} 0 ${largeArc} 0 ${end.x} ${end.y} Z`;
+      function wedge(cx, cy, r, start, end) {
+        const a = polar(cx, cy, r, end);
+        const b = polar(cx, cy, r, start);
+        return `M ${cx} ${cy} L ${a.x} ${a.y} A ${r} ${r} 0 ${end - start <= 180 ? 0 : 1} 0 ${b.x} ${b.y} Z`;
       }
 
       function renderWheel() {
-        const radius = 247;
-        const center = 250;
         const segment = 360 / state.options.length;
-        const parts = [];
-
+        const fontSize = state.options.length > 12 ? 15 : 18;
+        const svg = [];
         state.options.forEach((option, index) => {
           const start = index * segment;
           const end = start + segment;
-          const fill = index % 2 === 0 ? '#4caf50' : '#fffdf4';
-          const textColor = index % 2 === 0 ? '#fff' : '#102617';
-          const mid = start + segment / 2;
-          const labelPoint = polarToCartesian(center, center, 168, mid);
-          const fontSize = state.options.length > 12 ? 16 : 19;
-          const label = escapeSvg(option.short.toUpperCase());
-          parts.push(`
-            <path d="${wedgePath(center, center, radius, start, end)}" fill="${fill}" stroke="#102617" stroke-width="1.6"></path>
-            <text x="${labelPoint.x.toFixed(2)}" y="${labelPoint.y.toFixed(2)}" fill="${textColor}" font-size="${fontSize}" font-weight="900" text-anchor="middle" dominant-baseline="middle" transform="rotate(${mid} ${labelPoint.x.toFixed(2)} ${labelPoint.y.toFixed(2)})" style="paint-order:stroke;stroke:${index % 2 === 0 ? '#102617' : '#fff'};stroke-width:2.2px;stroke-linejoin:round">${label}</text>
+          const middle = start + segment / 2;
+          const point = polar(250, 250, 170, middle);
+          const green = index % 2 === 0;
+          svg.push(`
+            <path d="${wedge(250, 250, 247, start, end)}" fill="${green ? '#55c45c' : '#fffdf4'}" stroke="#0d2d16" stroke-width="1.8"></path>
+            <text x="${point.x.toFixed(1)}" y="${point.y.toFixed(1)}" fill="${green ? '#ffffff' : '#103116'}" font-size="${fontSize}" font-weight="1000" text-anchor="middle" dominant-baseline="middle" transform="rotate(${middle} ${point.x.toFixed(1)} ${point.y.toFixed(1)})" style="paint-order:stroke;stroke:${green ? '#12461c' : '#ffffff'};stroke-width:2.3px;stroke-linejoin:round">${escapeSVG(option.short.toUpperCase())}</text>
           `);
         });
-
-        parts.push('<circle cx="250" cy="250" r="246" fill="none" stroke="#102617" stroke-width="6"></circle>');
-        els.wheel.innerHTML = parts.join('');
-      }
-
-      function escapeSvg(value) {
-        return String(value).replace(/[&<>'"]/g, (character) => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&apos;', '"': '&quot;'
-        }[character]));
+        svg.push('<circle cx="250" cy="250" r="246" fill="none" stroke="#071107" stroke-width="6"></circle>');
+        els.wheel.innerHTML = svg.join('');
       }
 
       function renderPlayers() {
@@ -691,244 +688,324 @@
         state.players.forEach((player, index) => {
           const row = document.createElement('div');
           row.className = `player-row${index === state.currentPlayer ? ' active' : ''}`;
+          const tools = [];
+          if (player.shields) tools.push(`🛡 ${player.shields}`);
+          if (player.rerolls) tools.push(`↻ ${player.rerolls}`);
+          if (player.streak >= 2) tools.push(`🔥 ${player.streak}`);
           row.innerHTML = `
-            <span>${escapeHtml(player.name)} <span class="score">${player.score} pt${player.score === 1 ? '' : 's'}</span></span>
-            ${state.players.length > 1 ? `<button class="remove-player" type="button" aria-label="${escapeHtml(player.name)} verwijderen" data-remove-player="${index}">×</button>` : ''}
+            <div class="name"><b>${escapeHTML(player.name)}</b> <span class="score">${player.score} pt${player.score === 1 ? '' : 's'}</span><div class="items">${tools.map((tool) => `<span class="item">${tool}</span>`).join('')}</div></div>
+            ${state.players.length > 1 ? `<button class="remove-player" type="button" data-remove="${index}" aria-label="${escapeHTML(player.name)} verwijderen">×</button>` : ''}
           `;
           els.players.appendChild(row);
         });
       }
 
-      function escapeHtml(value) {
-        return String(value).replace(/[&<>'"]/g, (character) => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;'
-        }[character]));
-      }
-
       function renderStatus() {
-        const player = getCurrentPlayer();
-        const level = getLevel();
+        const player = getPlayer();
+        const phase = getPhase();
         els.playerStatus.textContent = `Aan beurt: ${player.name}`;
-        els.levelStatus.textContent = `Level ${level}`;
-        els.turnStatus.textContent = `Beurt ${state.completedTurns + 1}`;
-        document.querySelectorAll('.round').forEach((round) => {
-          round.classList.toggle('active', Number(round.dataset.level) === level);
-        });
-        els.chaosToggle.classList.toggle('on', state.chaos);
-        els.chaosToggle.setAttribute('aria-pressed', String(state.chaos));
+        els.phaseStatus.textContent = `Fase ${phase.number} · ${phase.name}`;
+        els.turnStatus.textContent = `Beurt ${state.turns + 1}`;
+        els.meterFill.style.width = `${phase.meter}%`;
+        els.meterLabel.textContent = phase.number === 4 ? 'MAX' : phase.number === 3 ? 'HIGH' : phase.number === 2 ? 'RISING' : 'LOW';
+        document.querySelectorAll('.phase-row').forEach((row) => row.classList.toggle('active', Number(row.dataset.phase) === phase.number));
+        els.extremeToggle.classList.toggle('on', state.extreme);
+        els.extremeToggle.setAttribute('aria-pressed', String(state.extreme));
+        els.chaosToggle.classList.toggle('on', state.chaosPulse);
+        els.chaosToggle.setAttribute('aria-pressed', String(state.chaosPulse));
       }
 
-      function render() {
-        renderWheel();
-        renderPlayers();
-        renderStatus();
+      function renderFeed() {
+        if (!state.history.length) {
+          els.feed.innerHTML = '<div class="empty-feed">Nog geen spins.</div>';
+          return;
+        }
+        els.feed.innerHTML = state.history.map((entry) => `<div class="feed-entry">${entry}</div>`).join('');
+      }
+      function renderAll() { renderWheel(); renderPlayers(); renderStatus(); renderFeed(); }
+
+      function addHistory(message) {
+        state.history.unshift(message);
+        state.history = state.history.slice(0, 7);
+        renderFeed();
+      }
+      function showToast(message) {
+        clearTimeout(toastTimer);
+        els.toast.textContent = message;
+        els.toast.classList.add('show');
+        toastTimer = window.setTimeout(() => els.toast.classList.remove('show'), 2600);
+      }
+      function clearTimer() {
+        if (timerId) window.clearInterval(timerId);
+        timerId = null;
+        els.timerLine.classList.remove('show');
+      }
+      function startTimer(seconds) {
+        clearTimer();
+        let remain = seconds;
+        const paint = () => { els.timerValue.textContent = `00:${String(remain).padStart(2, '0')}`; };
+        paint();
+        els.timerLine.classList.add('show');
+        timerId = window.setInterval(() => {
+          remain -= 1;
+          paint();
+          if (remain <= 0) {
+            clearTimer();
+            showToast('Timer klaar — check rustig in bij elkaar.');
+          }
+        }, 1000);
       }
 
-      function shouldDrawChaos() {
-        const level = getLevel();
-        if (level === 3) return true;
-        if (level === 2 && (state.completedTurns + 1) % 3 === 0) return true;
-        return state.chaos && Math.random() < 0.45;
+      function shouldDrawEvent() {
+        const phase = getPhase();
+        if (!state.extreme && !state.chaosPulse) return false;
+        if (phase.number === 4 && state.extreme) return true;
+        const chance = state.chaosPulse ? .78 : phase.number === 3 ? .72 : phase.number === 2 ? .52 : .3;
+        return Math.random() < chance;
+      }
+      function pickEvent() {
+        const phase = getPhase();
+        if (phase.number === 4 && Math.random() < .38) return EVENTS.find((event) => event.key === 'boss');
+        const available = EVENTS.filter((event) => event.key !== 'boss');
+        return available[Math.floor(Math.random() * available.length)];
+      }
+      function pointsFor(event) {
+        const base = getPhase().points;
+        if (!event) return base;
+        if (event.breakCard) return event.bonus || 1;
+        return event.multiplier ? base * event.multiplier : base + (event.bonus || 0);
       }
 
       function spin() {
-        if (isSpinning || pendingTurn) return;
-        isSpinning = true;
+        if (spinning || pendingTurn) return;
+        clearTimer();
+        spinning = true;
         els.wheelWrap.classList.add('spinning');
-        els.spinBtn.disabled = true;
-        els.spinBtn.textContent = '...';
+        els.spin.disabled = true;
+        els.spin.textContent = '...';
         els.resultActions.classList.remove('show');
+        els.eventCard.classList.remove('show');
         els.resultKicker.textContent = 'AAN HET DRAAIEN...';
         els.resultTitle.textContent = 'Wie krijgt wat?';
-        els.resultDetail.textContent = 'Even wachten...';
+        els.resultDetail.textContent = 'Extreme is onderweg.';
 
         const segment = 360 / state.options.length;
-        const chosenIndex = Math.floor(Math.random() * state.options.length);
-        const midpoint = chosenIndex * segment + segment / 2;
-        const jitter = (Math.random() - 0.5) * segment * 0.52;
-        const targetMod = (360 - midpoint + jitter + 360) % 360;
-        const currentMod = ((currentRotation % 360) + 360) % 360;
-        const delta = (targetMod - currentMod + 360) % 360;
-        currentRotation += 360 * 8 + delta;
+        const picked = Math.floor(Math.random() * state.options.length);
+        const midpoint = picked * segment + segment / 2;
+        const jitter = (Math.random() - .5) * segment * .5;
+        const target = (360 - midpoint + jitter + 360) % 360;
+        const now = ((currentRotation % 360) + 360) % 360;
+        currentRotation += 360 * 7 + ((target - now + 360) % 360);
         els.wheelWrap.style.transform = `rotate(${currentRotation}deg)`;
-
-        window.setTimeout(() => finishSpin(chosenIndex), 5200);
+        window.setTimeout(() => finishSpin(picked), 4800);
       }
 
-      function finishSpin(chosenIndex) {
-        const option = state.options[chosenIndex];
-        const player = getCurrentPlayer();
-        const level = getLevel();
-        const chaosCard = shouldDrawChaos() ? CHAOS_CARDS[Math.floor(Math.random() * CHAOS_CARDS.length)] : null;
-        const basePoints = level;
-        const points = chaosCard?.multiplier ? basePoints * chaosCard.multiplier : basePoints + (chaosCard?.points || 0);
-
-        pendingTurn = { option, chaosCard, points, playerIndex: state.currentPlayer };
-        els.resultKicker.textContent = chaosCard ? `CHAOS: ${chaosCard.title}` : `${player.name.toUpperCase()} DRAAIT`;
+      function finishSpin(index) {
+        const player = getPlayer();
+        const option = state.options[index];
+        const event = shouldDrawEvent() ? pickEvent() : null;
+        const phase = getPhase();
+        const points = pointsFor(event);
+        pendingTurn = { playerIndex: state.currentPlayer, option, event, points, phase };
+        els.resultKicker.textContent = event ? `EXTREME EVENT · ${event.title}` : `${player.name.toUpperCase()} DRAAIT`;
         els.resultTitle.textContent = option.title;
-        els.resultDetail.textContent = chaosCard
-          ? `${option.detail} · ${chaosCard.detail}`
-          : option.detail;
-        els.doneBtn.textContent = `Gelukt · +${points}`;
+        els.resultDetail.textContent = option.detail;
+        if (event) {
+          els.eventCard.innerHTML = `<b>⚡ ${escapeHTML(event.title)}</b><br>${escapeHTML(event.detail)}`;
+          els.eventCard.classList.add('show');
+          if (event.timer) startTimer(event.timer);
+        }
+        els.complete.textContent = event?.breakCard ? `Break klaar · +${points}` : `Gelukt · +${points}`;
+        els.reroll.textContent = `↻ Reroll (${player.rerolls})`;
+        els.shield.textContent = `🛡 Shield (${player.shields})`;
+        els.reroll.disabled = player.rerolls < 1;
+        els.shield.disabled = !event || player.shields < 1;
         els.resultActions.classList.add('show');
-        isSpinning = false;
+        spinning = false;
         els.wheelWrap.classList.remove('spinning');
-        els.spinBtn.disabled = false;
-        els.spinBtn.textContent = 'SPIN!';
+        els.spin.disabled = false;
+        els.spin.textContent = 'SPIN!';
+        els.resultCard.classList.remove('burst');
+        void els.resultCard.offsetWidth;
+        els.resultCard.classList.add('burst');
       }
 
-      function resolveTurn(completed) {
+      function useReroll() {
         if (!pendingTurn) return;
         const player = state.players[pendingTurn.playerIndex];
+        if (!player || player.rerolls < 1) return;
+        player.rerolls -= 1;
+        pendingTurn = null;
+        clearTimer();
+        els.resultActions.classList.remove('show');
+        saveState();
+        renderPlayers();
+        showToast(`${player.name} gebruikt een reroll.`);
+        window.setTimeout(spin, 140);
+      }
+      function useShield() {
+        if (!pendingTurn?.event) return;
+        const player = state.players[pendingTurn.playerIndex];
+        if (!player || player.shields < 1) return;
+        player.shields -= 1;
+        pendingTurn.event = null;
+        pendingTurn.points = getPhase().points;
+        clearTimer();
+        els.eventCard.classList.remove('show');
+        els.resultKicker.textContent = 'SHIELD GEBRUIKT';
+        els.resultDetail.textContent = `${pendingTurn.option.detail} · Het extreme event is geblokkeerd.`;
+        els.complete.textContent = `Gelukt · +${pendingTurn.points}`;
+        els.shield.disabled = true;
+        saveState();
+        renderPlayers();
+        showToast('Event geblokkeerd. Basisvak blijft over.');
+      }
+
+      function nextPlayer() {
+        const count = state.players.length;
+        state.currentPlayer = (state.currentPlayer + state.direction + count) % count;
+      }
+      function resolveTurn(completed) {
+        if (!pendingTurn) return;
+        const turn = pendingTurn;
+        const player = state.players[turn.playerIndex];
+        clearTimer();
         if (completed) {
-          player.score += pendingTurn.points;
-          showToast(`${player.name} krijgt ${pendingTurn.points} punt${pendingTurn.points === 1 ? '' : 'en'}!`);
+          player.score += turn.points;
+          player.streak += 1;
+          const rewards = [];
+          if (turn.event?.grantShield) { player.shields += turn.event.grantShield; rewards.push(`🛡 +${turn.event.grantShield}`); }
+          if (turn.event?.grantReroll) { player.rerolls += turn.event.grantReroll; rewards.push(`↻ +${turn.event.grantReroll}`); }
+          if (player.streak > 0 && player.streak % 3 === 0) { player.rerolls += 1; rewards.push('🔥 streak-reroll'); }
+          if (turn.event?.reverse) { state.direction *= -1; rewards.push('↔ volgorde omgedraaid'); }
+          const rewardText = rewards.length ? ` · ${rewards.join(' · ')}` : '';
+          addHistory(`<b>${escapeHTML(player.name)}</b> scoort <b>+${turn.points}</b> met ${escapeHTML(turn.option.short)}${turn.event ? ` · <b>${escapeHTML(turn.event.title)}</b>` : ''}${rewardText}`);
+          showToast(`${player.name}: +${turn.points} punt${turn.points === 1 ? '' : 'en'}!`);
         } else {
-          showToast('Geen stress — volgende speler.');
+          player.streak = 0;
+          if (turn.event?.reverse) state.direction *= -1;
+          addHistory(`<b>${escapeHTML(player.name)}</b> past bij ${escapeHTML(turn.option.short)}${turn.event ? ` · ${escapeHTML(turn.event.title)}` : ''}`);
+          showToast('Geen probleem — volgende speler.');
         }
-        state.completedTurns += 1;
-        state.currentPlayer = (state.currentPlayer + 1) % state.players.length;
+        state.turns += 1;
+        nextPlayer();
         pendingTurn = null;
         els.resultActions.classList.remove('show');
+        els.eventCard.classList.remove('show');
         els.resultKicker.textContent = 'VOLGENDE BEURT';
-        els.resultTitle.textContent = `Aan ${getCurrentPlayer().name}!`;
-        els.resultDetail.textContent = 'Draai wanneer jullie klaar zijn.';
+        els.resultTitle.textContent = `Aan ${getPlayer().name}!`;
+        els.resultDetail.textContent = getPhase().number === 4 ? 'Final-boss fase: chaos staat maximaal.' : 'Draai wanneer jullie klaar zijn.';
         saveState();
         renderPlayers();
         renderStatus();
       }
 
-      function addPlayer(name) {
-        const clean = name.trim().replace(/\s+/g, ' ').slice(0, 18);
-        if (!clean) return;
-        if (state.players.length === 1 && state.players[0].name === 'Speler 1' && state.players[0].score === 0 && state.completedTurns === 0) {
-          state.players[0].name = clean;
-        } else if (state.players.some((player) => player.name.toLowerCase() === clean.toLowerCase())) {
-          showToast('Die naam staat er al tussen.');
-          return;
-        } else {
-          state.players.push({ name: clean, score: 0 });
-        }
+      function addPlayer(raw) {
+        const name = raw.trim().replace(/\s+/g, ' ').slice(0, 18);
+        if (!name) return;
+        if (state.players.some((player) => player.name.toLowerCase() === name.toLowerCase())) { showToast('Die speler staat er al tussen.'); return; }
+        const isDefault = state.players.length === 1 && state.players[0].name === 'Speler 1' && state.turns === 0 && state.players[0].score === 0;
+        if (isDefault) state.players[0].name = name;
+        else if (state.players.length < 12) state.players.push({ id: makeId(), name, score: 0, streak: 0, shields: 0, rerolls: 0 });
+        else { showToast('Maximaal 12 spelers.'); return; }
         els.playerInput.value = '';
         saveState();
         renderPlayers();
         renderStatus();
       }
-
       function removePlayer(index) {
-        if (pendingTurn || state.players.length <= 1) return;
-        const wasCurrent = index === state.currentPlayer;
+        if (pendingTurn || state.players.length < 2) return;
         state.players.splice(index, 1);
-        if (index < state.currentPlayer || state.currentPlayer >= state.players.length) {
-          state.currentPlayer = Math.max(0, state.currentPlayer - 1);
-        }
-        if (wasCurrent) {
-          els.resultKicker.textContent = 'SPELER VERWIJDERD';
-          els.resultTitle.textContent = `Aan ${getCurrentPlayer().name}!`;
-        }
+        if (index < state.currentPlayer) state.currentPlayer -= 1;
+        if (state.currentPlayer >= state.players.length) state.currentPlayer = 0;
         saveState();
         renderPlayers();
         renderStatus();
       }
 
       function openEditor() {
-        els.editor.value = state.options.map((option) => `${option.short} | ${option.title} | ${option.detail}`).join('\n');
-        els.dialog.showModal();
+        els.editor.value = state.options.map((item) => `${item.short} | ${item.title} | ${item.detail}`).join('\n');
+        els.editorDialog.showModal();
       }
-
-      function parseEditor(value) {
-        const rows = value.split('\n')
-          .map((line) => line.trim())
-          .filter(Boolean)
-          .map((line) => line.split('|').map((part) => part.trim()));
+      function parseOptions(text) {
+        const rows = text.split('\n').map((line) => line.trim()).filter(Boolean).map((line) => line.split('|').map((part) => part.trim()));
         if (rows.length < 6 || rows.length > 16) throw new Error('Gebruik minimaal 6 en maximaal 16 vakken.');
-        const options = rows.map(([short, title, detail]) => {
-          if (!short || !title) throw new Error('Elke regel heeft minstens een afkorting en een naam nodig.');
-          return {
-            short: short.slice(0, 9),
-            title: title.slice(0, 50),
-            detail: (detail || title).slice(0, 130)
-          };
-        });
         const used = new Set();
-        for (const option of options) {
-          const key = option.short.toLowerCase();
-          if (used.has(key)) throw new Error('Gebruik verschillende afkortingen per vak.');
+        return rows.map(([short, title, detail]) => {
+          if (!short || !title) throw new Error('Elke regel heeft minstens een afkorting en naam nodig.');
+          const key = short.toLowerCase();
+          if (used.has(key)) throw new Error('Elke afkorting moet uniek zijn.');
           used.add(key);
-        }
-        return options;
+          return { short: short.slice(0, 9), title: title.slice(0, 50), detail: (detail || title).slice(0, 150) };
+        });
       }
-
-      function saveEditor() {
+      function saveWheel() {
         try {
-          state.options = parseEditor(els.editor.value);
+          state.options = parseOptions(els.editor.value);
           saveState();
           renderWheel();
-          els.dialog.close();
-          showToast('Wiel opgeslagen.');
-        } catch (error) {
-          showToast(error.message);
-        }
+          els.editorDialog.close();
+          showToast('Rad opgeslagen.');
+        } catch (error) { showToast(error.message); }
       }
 
-      function resetGame() {
-        if (isSpinning) return;
-        state.players.forEach((player) => { player.score = 0; });
-        state.currentPlayer = 0;
-        state.completedTurns = 0;
-        pendingTurn = null;
+      function newGame() {
+        if (spinning) return;
+        const names = state.players.map((player) => player.name);
+        const savedOptions = state.options.map((option) => ({ ...option }));
+        const savedExtreme = state.extreme;
+        const savedChaosPulse = state.chaosPulse;
+        state = freshState();
+        state.options = savedOptions;
+        state.extreme = savedExtreme;
+        state.chaosPulse = savedChaosPulse;
+        state.players = names.map((name) => ({ id: makeId(), name, score: 0, streak: 0, shields: 0, rerolls: 0 }));
         currentRotation = 0;
+        clearTimer();
         els.wheelWrap.style.transition = 'none';
         els.wheelWrap.style.transform = 'rotate(0deg)';
         requestAnimationFrame(() => { els.wheelWrap.style.transition = ''; });
+        pendingTurn = null;
         els.resultActions.classList.remove('show');
-        els.resultKicker.textContent = 'NIEUWE GAME';
-        els.resultTitle.textContent = 'Draai het wiel om te beginnen!';
-        els.resultDetail.textContent = 'De speler die aan de beurt is kiest zelf of die meedoet. Geen druk, wel punten.';
+        els.eventCard.classList.remove('show');
+        els.resultKicker.textContent = 'NIEUWE EXTREME GAME';
+        els.resultTitle.textContent = 'Draai het rad om te beginnen.';
+        els.resultDetail.textContent = 'De basis blijft simpel. De chaos bouwt vanzelf op.';
         saveState();
-        renderPlayers();
-        renderStatus();
+        renderAll();
         showToast('Nieuwe game gestart.');
       }
 
-      function showToast(message) {
-        clearTimeout(toastTimer);
-        els.toast.textContent = message;
-        els.toast.classList.add('show');
-        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2600);
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => showToast('Fullscreen wordt hier niet ondersteund.'));
+        else document.exitFullscreen?.();
       }
 
-      els.spinBtn.addEventListener('click', spin);
-      els.doneBtn.addEventListener('click', () => resolveTurn(true));
-      els.passBtn.addEventListener('click', () => resolveTurn(false));
-      els.playerForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        addPlayer(els.playerInput.value);
-      });
-      els.players.addEventListener('click', (event) => {
-        const button = event.target.closest('[data-remove-player]');
-        if (button) removePlayer(Number(button.dataset.removePlayer));
-      });
-      els.chaosToggle.addEventListener('click', () => {
-        state.chaos = !state.chaos;
-        saveState();
-        renderStatus();
-        showToast(state.chaos ? 'Chaos-modus staat aan.' : 'Chaos-modus staat uit.');
-      });
+      els.spin.addEventListener('click', spin);
+      els.complete.addEventListener('click', () => resolveTurn(true));
+      els.skip.addEventListener('click', () => resolveTurn(false));
+      els.reroll.addEventListener('click', useReroll);
+      els.shield.addEventListener('click', useShield);
+      els.playerForm.addEventListener('submit', (event) => { event.preventDefault(); addPlayer(els.playerInput.value); });
+      els.players.addEventListener('click', (event) => { const button = event.target.closest('[data-remove]'); if (button) removePlayer(Number(button.dataset.remove)); });
+      els.extremeToggle.addEventListener('click', () => { state.extreme = !state.extreme; saveState(); renderStatus(); showToast(state.extreme ? 'Extreme-modus aan.' : 'Extreme-modus uit: alleen basisrad.'); });
+      els.chaosToggle.addEventListener('click', () => { state.chaosPulse = !state.chaosPulse; saveState(); renderStatus(); showToast(state.chaosPulse ? 'Chaos-pulse aan.' : 'Chaos-pulse uit.'); });
+      els.clearHistory.addEventListener('click', () => { state.history = []; saveState(); renderFeed(); showToast('Actielijst gewist.'); });
+      els.newGame.addEventListener('click', newGame);
+      els.fullscreen.addEventListener('click', toggleFullscreen);
       els.editWheel.addEventListener('click', openEditor);
-      els.closeDialog.addEventListener('click', () => els.dialog.close());
-      els.saveWheel.addEventListener('click', saveEditor);
-      els.restoreWheel.addEventListener('click', () => {
-        els.editor.value = cloneDefaults().map((option) => `${option.short} | ${option.title} | ${option.detail}`).join('\n');
-      });
-      els.resetGame.addEventListener('click', resetGame);
-      els.dialog.addEventListener('click', (event) => {
-        const rect = els.dialog.getBoundingClientRect();
-        const isOutside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
-        if (isOutside) els.dialog.close();
+      els.closeEditor.addEventListener('click', () => els.editorDialog.close());
+      els.saveWheel.addEventListener('click', saveWheel);
+      els.restoreWheel.addEventListener('click', () => { els.editor.value = copyBaseOptions().map((item) => `${item.short} | ${item.title} | ${item.detail}`).join('\n'); });
+      els.rules.addEventListener('click', () => els.rulesDialog.showModal());
+      els.closeRules.addEventListener('click', () => els.rulesDialog.close());
+      document.addEventListener('keydown', (event) => {
+        if (event.code === 'Space' && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName) && !document.querySelector('dialog[open]')) {
+          event.preventDefault(); spin();
+        }
       });
 
-      render();
+      renderAll();
     })();
   </script>
 </body>
